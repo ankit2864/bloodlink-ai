@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Success</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="success-container">
+
+    <h2>Registration Successful! 🎉</h2>
+    
+    <p>Thank you {{name}} for registering ❤️</p>
+
+    <img src="{{ url_for('static', filename='success.png') }}" class="success-img">
+
+    <a href="/" class="home-btn">Go Home</a>
+
+</div>
+
+</body>
+</html>

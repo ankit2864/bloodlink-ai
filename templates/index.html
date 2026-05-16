@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodLink AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert {{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<!-- Navbar -->
+<div class="navbar">
+    <h2 class="logo">🩸 BloodLink AI</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/search">Find</a>
+        <a href="/register">Register</a>
+        <a href="/help">Help</a>
+    </div>
+</div>
+<!-- Hero Section -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Find Blood Donors Instantly 🩸</h1>
+        <p>BloodLink AI helps you quickly connect with nearby blood donors in emergency situations.</p>
+
+        <div class="hero-buttons">
+            <a href="/search" class="btn find-btn">🔍 Find Donor</a>
+            <a href="/register" class="btn register-btn">❤️ Register as Donor</a>
+        </div>
+    </div>
+</div>
+<div class="about">
+    <h2>About BloodLink AI</h2>
+    <p>
+        BloodLink AI is a smart platform designed to help people find blood donors quickly and easily.
+        In emergency situations, every second matters — our goal is to connect donors and patients instantly.
+    </p>
+
+    <p>
+        Users can register as donors and help save lives, or search for available donors based on blood group.
+        Together, we can build a life-saving community ❤️
+    </p>
+</div>
+<div class="chatbot">
+    <div class="chat-header">💬 Help Bot</div>
+
+    <div class="chat-box" id="chat-box"></div>
+
+    <input type="text" id="user-input" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+<script>
+function sendMessage() {
+    let input = document.getElementById("user-input").value;
+    let chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+    let reply = "";
+
+input = input.toLowerCase(); 
+
+if (input.includes("hi") || input.includes("hello") || input.includes("hey")) {
+    reply = "Hello 👋 How can I help you? You can search blood donors or register as donor.";
+}
+else if (input.includes("search") || input.includes("find")) {
+    reply = "Click on 'Find Donor' to search for blood donors.";
+}
+else if (input.includes("a+") || input.includes("b+") || input.includes("o+") || input.includes("ab+")) {
+    reply = "Please go to 'Find Donor' page and select your blood group.";
+}
+else if (input.includes("jaipur") || input.includes("delhi") || input.includes("mumbai")) {
+    reply = "We will show donors based on your location. Use Find Donor option.";
+}
+else if (input.includes("blood")) {
+    reply = "Click on Find Donor to search available donors.";
+}
+else if (input.includes("donate")) {
+    reply = "You can register yourself as a donor.";
+}
+else {
+    reply = "Sorry, I didn't understand. Try asking about blood or donation.";
+}
+
+    chatBox.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+
+    document.getElementById("user-input").value = "";
+}
+</script>
+<script>
+document.getElementById("user-input")
+.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+</body>
+</html>
